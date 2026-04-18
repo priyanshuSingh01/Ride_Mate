@@ -6,7 +6,14 @@ const params = new URLSearchParams(window.location.search);
 if (params.get('mode') === 'register') toggleAuthMode('register');
 if (params.get('role') === 'driver') setRole('driver');
 
-// ===== ROLE TOGGLE =====
+// Auto-redirect if already logged in
+(function() {
+  const user = getUser();
+  if (user && getToken()) {
+    window.location.href = user.role === 'driver' ? 'driver-dashboard.html' : 'user-dashboard.html';
+  }
+})();
+
 function setRole(role) {
   currentRole = role;
   document.getElementById('role-user').classList.toggle('active', role === 'user');
@@ -15,13 +22,11 @@ function setRole(role) {
   if (df) df.classList.toggle('hidden', role === 'user');
 }
 
-// ===== TOGGLE LOGIN / REGISTER =====
 function toggleAuthMode(mode) {
   const loginForm = document.getElementById('login-form');
   const registerForm = document.getElementById('register-form');
   const title = document.getElementById('auth-title');
   const subtitle = document.getElementById('auth-subtitle');
-
   if (mode === 'login') {
     loginForm.classList.remove('hidden');
     registerForm.classList.add('hidden');
@@ -35,31 +40,24 @@ function toggleAuthMode(mode) {
   }
 }
 
-// ===== LOGIN =====
-async function handleLogin(e) {
+function handleLogin(e) {
   e.preventDefault();
   const email = document.getElementById('login-email').value;
   const password = document.getElementById('login-password').value;
-
   try {
-    const data = await api('/auth/login', {
-      method: 'POST',
-      body: JSON.stringify({ email, password, role: currentRole })
-    });
-    saveAuth(data.token, data.user);
+    const user = loginUser(email, password, currentRole);
     showToast('Welcome back! Signing you in...', 'success');
     setTimeout(() => {
-      window.location.href = data.user.role === 'driver' ? 'driver-dashboard.html' : 'user-dashboard.html';
+      window.location.href = user.role === 'driver' ? 'driver-dashboard.html' : 'user-dashboard.html';
     }, 600);
   } catch (err) {
     showToast(err.message, 'error');
   }
 }
 
-// ===== REGISTER =====
-async function handleRegister(e) {
+function handleRegister(e) {
   e.preventDefault();
-  const body = {
+  const data = {
     firstName: document.getElementById('reg-fname').value,
     lastName: document.getElementById('reg-lname').value,
     email: document.getElementById('reg-email').value,
@@ -68,36 +66,21 @@ async function handleRegister(e) {
     role: currentRole
   };
   if (currentRole === 'driver') {
-    body.vehicle = document.getElementById('reg-vehicle').value;
-    body.plate = document.getElementById('reg-plate').value;
-    body.seats = document.getElementById('reg-seats').value;
+    data.vehicle = document.getElementById('reg-vehicle').value;
+    data.plate = document.getElementById('reg-plate').value;
+    data.seats = document.getElementById('reg-seats').value;
   }
-
   try {
-    const data = await api('/auth/register', {
-      method: 'POST',
-      body: JSON.stringify(body)
-    });
-    saveAuth(data.token, data.user);
+    const user = registerUser(data);
     showToast('Account created successfully!', 'success');
     setTimeout(() => {
-      window.location.href = data.user.role === 'driver' ? 'driver-dashboard.html' : 'user-dashboard.html';
+      window.location.href = user.role === 'driver' ? 'driver-dashboard.html' : 'user-dashboard.html';
     }, 600);
   } catch (err) {
     showToast(err.message, 'error');
   }
 }
 
-// ===== GOOGLE AUTH PLACEHOLDER =====
 function handleGoogleAuth() {
-  showToast('Google OAuth requires server config. Use email login.', 'info');
+  showToast('Use email login for demo', 'info');
 }
-
-// ===== AUTO-REDIRECT IF ALREADY LOGGED IN =====
-(function checkExisting() {
-  const user = getUser();
-  const token = getToken();
-  if (user && token) {
-    window.location.href = user.role === 'driver' ? 'driver-dashboard.html' : 'user-dashboard.html';
-  }
-})();
