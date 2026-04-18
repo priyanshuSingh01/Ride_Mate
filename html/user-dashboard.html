@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RideMate — Rider Dashboard</title>
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
+</head>
+<body>
+  <div class="dashboard-wrap">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <a class="logo" href="../index.html">
+          <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
+          RideMate
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="sidebar-link active" data-section="overview"><span class="icon">📊</span> Overview</button>
+        <button class="sidebar-link" data-section="search"><span class="icon">🔍</span> Find a Ride</button>
+        <button class="sidebar-link" data-section="bookings"><span class="icon">📋</span> My Bookings</button>
+        <button class="sidebar-link" data-section="history"><span class="icon">🕐</span> Ride History</button>
+        <button class="sidebar-link" data-section="profile"><span class="icon">👤</span> Profile</button>
+      </nav>
+      <div class="sidebar-user">
+        <div class="avatar" id="user-avatar">U</div>
+        <div class="info"><div class="name" id="user-name">User</div><div class="role">Rider</div></div>
+      </div>
+      <button class="sidebar-link" style="margin-top:8px;color:var(--accent);" id="logout-btn"><span class="icon">🚪</span> Logout</button>
+    </aside>
+
+    <main class="main-content">
+      <!-- Overview Section -->
+      <div id="section-overview">
+        <div class="page-header"><div><h1>Dashboard</h1><p class="greeting">Welcome back, <span id="user-greet">Rider</span>! 👋</p></div></div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-icon">🚗</div><div class="stat-value" id="s-rides">0</div><div class="stat-label">Total Rides</div><div class="stat-change">↑ Lifetime</div></div>
+          <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-value" id="s-saved">₹0</div><div class="stat-label">Money Saved</div><div class="stat-change">↑ vs solo rides</div></div>
+          <div class="stat-card"><div class="stat-icon">🌱</div><div class="stat-value" id="s-co2">0 kg</div><div class="stat-label">CO₂ Saved</div><div class="stat-change">🌍 Eco impact</div></div>
+          <div class="stat-card"><div class="stat-icon">⭐</div><div class="stat-value" id="s-rating">5.0</div><div class="stat-label">Your Rating</div><div class="stat-change">Keep it up!</div></div>
+        </div>
+        <h3 style="font-family:'Outfit';margin-bottom:16px;">Upcoming Rides</h3>
+        <div class="rides-list" id="upcoming-rides"></div>
+      </div>
+
+      <!-- Search Section -->
+      <div id="section-search" class="hidden">
+        <div class="page-header"><div><h1>Find a Ride</h1><p class="greeting">Search available rides on your route</p></div></div>
+        <div class="search-box">
+          <h3>🔍 Search Rides</h3>
+          <div class="search-form">
+            <div class="form-group"><label>From</label><input type="text" id="search-from" placeholder="Enter pickup location"></div>
+            <div class="form-group"><label>To</label><input type="text" id="search-to" placeholder="Enter destination"></div>
+            <div class="form-group"><label>Date</label><input type="date" id="search-date"></div>
+            <button class="btn btn-primary" id="search-btn">Search</button>
+          </div>
+        </div>
+        <div class="rides-list" id="search-results"></div>
+      </div>
+
+      <!-- Bookings Section -->
+      <div id="section-bookings" class="hidden">
+        <div class="page-header"><div><h1>My Bookings</h1><p class="greeting">Manage your active ride bookings</p></div></div>
+        <div class="rides-list" id="bookings-list"></div>
+      </div>
+
+      <!-- History Section -->
+      <div id="section-history" class="hidden">
+        <div class="page-header"><div><h1>Ride History</h1><p class="greeting">Your completed and past rides</p></div></div>
+        <div class="rides-list" id="history-list"></div>
+      </div>
+
+      <!-- Profile Section -->
+      <div id="section-profile" class="hidden">
+        <div class="page-header"><div><h1>Profile Settings</h1><p class="greeting">Manage your account</p></div></div>
+        <div class="create-ride-form">
+          <h3>👤 Personal Information</h3>
+          <div class="form-row">
+            <div class="form-group"><label>First Name</label><input type="text" id="prof-fname"></div>
+            <div class="form-group"><label>Last Name</label><input type="text" id="prof-lname"></div>
+          </div>
+          <div class="form-group"><label>Email</label><input type="email" id="prof-email" disabled></div>
+          <div class="form-group"><label>Phone</label><input type="tel" id="prof-phone"></div>
+          <button class="btn btn-primary" id="save-profile-btn" style="margin-top:8px;">Save Changes</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/user.js"></script>
+</body>
+</html>

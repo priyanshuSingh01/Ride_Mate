@@ -1,0 +1,113 @@
+/* ===== HERO SECTION ===== */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  padding-top: 80px; position: relative;
+}
+.hero-content { max-width: 640px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 18px; border-radius: var(--radius-full);
+  background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.2);
+  color: var(--primary-light); font-size: 0.85rem; font-weight: 600;
+  margin-bottom: 24px;
+}
+.hero-badge .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.hero h1 {
+  font-family: 'Outfit', sans-serif; font-size: 4rem; font-weight: 800; line-height: 1.1; margin-bottom: 20px;
+}
+.hero h1 .gradient {
+  background: linear-gradient(135deg, var(--primary-light), var(--accent));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero p { font-size: 1.15rem; color: var(--text-secondary); margin-bottom: 36px; max-width: 500px; }
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+.hero-stats {
+  display: flex; gap: 48px; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--border);
+}
+.hero-stats .stat-num { font-family: 'Outfit'; font-size: 2rem; font-weight: 700; color: var(--primary-light); }
+.hero-stats .stat-label { font-size: 0.85rem; color: var(--text-muted); margin-top: 2px; }
+.hero-visual {
+  position: absolute; right: -60px; top: 50%; transform: translateY(-50%);
+  width: 520px; height: 520px; opacity: 0.6;
+}
+.hero-visual .ring {
+  position: absolute; border: 1.5px solid rgba(16,185,129,0.15); border-radius: 50%;
+  animation: spin 30s linear infinite;
+}
+.hero-visual .ring:nth-child(1) { inset: 0; }
+.hero-visual .ring:nth-child(2) { inset: 40px; animation-direction: reverse; animation-duration: 25s; }
+.hero-visual .ring:nth-child(3) { inset: 80px; animation-duration: 20s; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== FEATURES ===== */
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.feature-card {
+  padding: 36px; border-radius: var(--radius); background: var(--bg-card);
+  border: 1px solid var(--border); transition: var(--transition); overflow: hidden;
+}
+.feature-card:hover { border-color: var(--border-hover); transform: translateY(-4px); box-shadow: var(--shadow-glow); }
+.feature-card .icon {
+  width: 56px; height: 56px; border-radius: 14px;
+  background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(16,185,129,0.05));
+  display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-size: 1.5rem;
+}
+.feature-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+.feature-card p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; }
+
+/* ===== HOW IT WORKS ===== */
+.steps { display: flex; gap: 32px; position: relative; }
+.steps::before {
+  content: ''; position: absolute; top: 44px; left: 44px; right: 44px; height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent)); opacity: 0.3;
+}
+.step { flex: 1; text-align: center; position: relative; }
+.step-num {
+  width: 88px; height: 88px; border-radius: 50%; margin: 0 auto 24px;
+  background: var(--bg-card); border: 2px solid var(--primary);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Outfit'; font-size: 1.8rem; font-weight: 800; color: var(--primary); z-index: 1; position: relative;
+}
+.step h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+.step p { color: var(--text-secondary); font-size: 0.9rem; max-width: 250px; margin: 0 auto; }
+
+/* ===== TESTIMONIALS ===== */
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.testimonial-card {
+  padding: 32px; border-radius: var(--radius); background: var(--bg-card);
+  border: 1px solid var(--border); transition: var(--transition);
+}
+.testimonial-card:hover { border-color: var(--border-hover); }
+.testimonial-card .stars { color: var(--accent); margin-bottom: 16px; font-size: 1.1rem; letter-spacing: 2px; }
+.testimonial-card .quote { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; margin-bottom: 20px; }
+.testimonial-card .author { display: flex; align-items: center; gap: 12px; }
+.testimonial-card .author .avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem;
+}
+.testimonial-card .author .name { font-weight: 600; font-size: 0.9rem; }
+.testimonial-card .author .title { font-size: 0.8rem; color: var(--text-muted); }
+
+/* ===== CTA ===== */
+.cta-section {
+  text-align: center; padding: 80px 40px; border-radius: 24px;
+  background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(99,102,241,0.1));
+  border: 1px solid rgba(16,185,129,0.2);
+}
+.cta-section h2 { font-family: 'Outfit'; font-size: 2.5rem; font-weight: 700; margin-bottom: 16px; }
+.cta-section p { color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 32px; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .features-grid, .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero h1 { font-size: 3rem; }
+  .hero-visual { display: none; }
+}
+@media (max-width: 768px) {
+  .features-grid, .testimonials-grid { grid-template-columns: 1fr; }
+  .steps { flex-direction: column; }
+  .steps::before { display: none; }
+  .hero h1 { font-size: 2.4rem; }
+  .hero-stats { flex-direction: column; gap: 20px; }
+}
